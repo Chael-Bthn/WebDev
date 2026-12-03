@@ -13,7 +13,7 @@
       --common: #9fb3c8; --rare: #ff9f1a; --epic: #b44cff; --legendary: #2fe6ff; --champion: #ffd23f;
       --evo: #b44cff; --hero: #4da3ff;
     }
-    body { background: radial-gradient(circle at 50% 0, #24397a, var(--navy) 70%) fixed; color: #fff; min-height: 100vh; }
+    body { background: radial-gradient(circle at 50% 0, #24397a, var(--navy) 70%) fixed; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
     .title { font-weight: 800; letter-spacing: 1px; color: var(--gold); text-shadow: 0 3px 0 #7a5a00; }
     .r-common { --c: var(--common); } .r-rare { --c: var(--rare); } .r-epic { --c: var(--epic); }
     .r-legendary { --c: var(--legendary); } .r-champion { --c: var(--champion); }
@@ -96,6 +96,29 @@
       .title { font-size: 1.4rem; }
       .nav-label { display: none; }
     }
+
+    .site-footer { margin-top: auto; padding-bottom: 28px; }
+    .footer-card {
+      max-width: 900px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 20px; border-radius: 16px;
+      background: rgba(255, 255, 255, .08); border: 1px solid rgba(245, 197, 66, .35);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .35);
+    }
+    .footer-link { color: var(--gold); text-decoration: none; font-weight: 600; word-break: break-word; }
+    .footer-link:hover { color: #ffe07d; text-decoration: underline; }
+    .qr-box {
+      flex-shrink: 0; display: inline-flex; padding: 5px; border-radius: 12px;
+      background: #ffffff; border: 2px solid var(--gold);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .4); transition: transform .25s;
+    }
+    .qr-box:hover { transform: translateY(-2px); }
+    .qr-box img { display: block; width: 64px; height: 64px; border-radius: 6px; }
+    @media (max-width: 575.98px) {
+      .footer-card { flex-direction: column; text-align: center; padding: 16px; }
+      .qr-box img { width: 72px; height: 72px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .card3d { animation: none; }
       .morphing .fx i, .morphing .fx b, .morphing .art img { animation: none; }
@@ -129,6 +152,21 @@
       </div>
     </div>
   </div>
+
+  <footer class="container site-footer">
+    <div class="footer-card">
+      <div>
+        <div class="fw-bold small text-white">Michael Angelo G. Bathan &middot; Activity 3</div>
+        <div class="small" style="color: rgba(255, 255, 255, .7);">
+          Scan the QR code or visit
+          <a class="footer-link" href="https://chael-bthn.github.io/" target="_blank" rel="noopener">chael-bthn.github.io</a>
+        </div>
+      </div>
+      <a class="qr-box" href="https://chael-bthn.github.io/" target="_blank" rel="noopener" aria-label="QR code linking to portfolio">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;margin=4&amp;color=0b1431&amp;bgcolor=ffffff&amp;data=https%3A%2F%2Fchael-bthn.github.io%2F" alt="Portfolio QR code" width="64" height="64" loading="lazy">
+      </a>
+    </div>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"

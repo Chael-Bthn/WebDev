@@ -9,8 +9,8 @@
     <style>
         :root { --bg: #0d0d11; --logo-bg: #a4a4a8; --surface: #151515; --text: #f2f2f2; --radius: 22px; }
         html { background: var(--bg); }
-        body { min-height: 100vh; overflow-x: hidden; color: var(--text); font-family: "Inter", "Helvetica Neue", "Segoe UI", system-ui, sans-serif; background: transparent; }
-        .page { padding-top: 90px; padding-bottom: 90px; }
+        body { min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; color: var(--text); font-family: "Inter", "Helvetica Neue", "Segoe UI", system-ui, sans-serif; background: transparent; }
+        .page { padding-top: 90px; padding-bottom: 40px; flex: 1 0 auto; }
 
         body::before {
             content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
@@ -107,6 +107,33 @@
         .back-btn:hover { color: var(--text); }
         .back-btn svg { width: 18px; height: 18px; }
         @media (max-width: 767.98px) { .back-btn { top: 14px; left: 14px; padding: 7px 14px 7px 10px; font-size: 13px; } }
+
+        .site-footer { margin-bottom: 32px; }
+        @media (min-width: 1200px) { .site-footer { max-width: 1080px; } }
+        .footer-card {
+            display: flex; align-items: center; justify-content: space-between; gap: 16px;
+            padding: 14px 20px; border-radius: var(--radius);
+            background: rgba(21, 21, 25, .72); border: 1px solid rgba(255, 255, 255, .1);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+        }
+        .footer-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .footer-title { font-size: 14px; font-weight: 600; color: var(--text); }
+        .footer-sub { font-size: 13px; color: rgba(242, 242, 242, .65); }
+        .footer-link { color: #f0b86e; text-decoration: none; font-weight: 500; word-break: break-word; }
+        .footer-link:hover { text-decoration: underline; color: #ffd496; }
+        .qr-box {
+            flex-shrink: 0; display: inline-flex; padding: 5px; border-radius: 12px;
+            background: #ffffff; border: 1px solid rgba(240, 184, 110, .45);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .4); transition: transform .25s, border-color .25s;
+        }
+        .qr-box:hover { transform: translateY(-2px); border-color: #f0b86e; }
+        .qr-box img { display: block; width: 64px; height: 64px; border-radius: 6px; }
+        @media (max-width: 575.98px) {
+            .site-footer { margin-bottom: 24px; }
+            .footer-card { flex-direction: column; text-align: center; padding: 16px; }
+            .qr-box img { width: 72px; height: 72px; }
+        }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
 </head>
@@ -162,6 +189,18 @@
             </div>
         </div>
     </div>
+
+    <footer class="container site-footer">
+        <div class="footer-card">
+            <div class="footer-meta">
+                <div class="footer-title">Michael Angelo G. Bathan &middot; Activity 1</div>
+                <div class="footer-sub">Scan the QR code or visit <a class="footer-link" href="https://chael-bthn.github.io/" target="_blank" rel="noopener">chael-bthn.github.io</a></div>
+            </div>
+            <a class="qr-box" href="https://chael-bthn.github.io/" target="_blank" rel="noopener" aria-label="QR code linking to portfolio">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&amp;margin=4&amp;color=0d0d11&amp;bgcolor=ffffff&amp;data=https%3A%2F%2Fchael-bthn.github.io%2F" alt="Portfolio QR code" width="64" height="64" loading="lazy">
+            </a>
+        </div>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
